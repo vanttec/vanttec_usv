@@ -74,6 +74,7 @@ private:
   double yaw = 0.0;
   double r = 0.0;
   bool imu_received = false;
+  bool quat_received = false; // true tras el primer /sbg/ekf_quat; evita publicar el yaw = 0.0 de inicialización
 
   int origin_samples_ = 1;
   int samples_taken_ = 0;
@@ -121,6 +122,7 @@ private:
     );
 
     tf2::Matrix3x3(q).getRPY(roll, pitch, yaw);
+    quat_received = true;
 
     if (!angles_valid) {
      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
@@ -148,6 +150,12 @@ private:
             }
         }
         return;
+    }
+
+    if (!quat_received) {
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+        "Esperando primer /sbg/ekf_quat, no se publica pose");
+      return;
     }
 
     pose_valid = (msg->status.solution_mode == 4) && (msg->status.position_valid);
