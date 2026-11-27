@@ -13,7 +13,7 @@ def make_localization(context):
     params = []
     if site:
         params.append(os.path.join(get_package_share_directory('usv_control'),
-                                   'config', 'sites', site + '.yaml'))
+        'config', 'sites', site + '.yaml'))
     return [Node(
         package='usv_localization',
         executable='localization',

@@ -42,7 +42,6 @@ private:
     double roll, pitch, yaw;
     tf2::Matrix3x3(q).getRPY(roll, pitch, yaw);
 
-    if (yaw < 0) yaw += 2.0 * M_PI;
 
     auto message = std_msgs::msg::Float64();
     message.data = yaw;
