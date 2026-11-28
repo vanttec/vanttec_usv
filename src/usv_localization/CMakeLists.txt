@@ -8,27 +8,16 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(rclpy REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
-find_package(visualization_msgs REQUIRED)
-find_package(Eigen3 REQUIRED)
 find_package(sbg_driver REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(usv_interfaces REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
-
-
-# add_executable(docking src/docking.cpp)
-# ament_target_dependencies(docking rclcpp std_msgs geometry_msgs visualization_msgs usv_interfaces Eigen3)
-# target_compile_features(docking PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-
-
 add_executable(localization src/localization_node.cpp)
 ament_target_dependencies(localization rclcpp std_msgs geometry_msgs sbg_driver tf2 tf2_geometry_msgs usv_interfaces sensor_msgs)
-target_link_libraries(localization "${cpp_typesupport_target}")
 
 add_executable(mag_orientation src/mag_orientation.cpp)
 ament_target_dependencies(mag_orientation rclcpp std_msgs geometry_msgs sbg_driver tf2 tf2_geometry_msgs)
