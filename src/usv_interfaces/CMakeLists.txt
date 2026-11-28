@@ -28,6 +28,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ZbboxArray.msg"
   "msg/ClusteringSegmentation.msg"
   "msg/UsvLoc.msg"
+  "msg/Heading.msg"
   DEPENDENCIES std_msgs geometry_msgs builtin_interfaces
 )
 
