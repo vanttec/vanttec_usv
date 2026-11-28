@@ -20,7 +20,7 @@ add_executable(localization src/localization_node.cpp)
 ament_target_dependencies(localization rclcpp std_msgs geometry_msgs sbg_driver tf2 tf2_geometry_msgs usv_interfaces sensor_msgs)
 
 add_executable(mag_orientation src/mag_orientation.cpp)
-ament_target_dependencies(mag_orientation rclcpp std_msgs geometry_msgs sbg_driver tf2 tf2_geometry_msgs)
+ament_target_dependencies(mag_orientation rclcpp std_msgs geometry_msgs sbg_driver tf2 tf2_geometry_msgs usv_interfaces)
 
 install(TARGETS
   mag_orientation
