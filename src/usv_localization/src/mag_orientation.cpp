@@ -51,8 +51,6 @@ private:
     msg_out.mag_ref_used = msg->status.mag_ref_used;
     msg_out.yaw = yaw;
     publisher->publish(msg_out);
-
-    RCLCPP_INFO(this->get_logger(), "Heading: %.3f rad (%.2f * PI)", yaw, yaw / M_PI);
   }
 
   rclcpp::Subscription<sbg_driver::msg::SbgEkfQuat>::SharedPtr subscription;
