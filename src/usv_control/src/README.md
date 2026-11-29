@@ -77,7 +77,7 @@ or A* finds no path. The reason is logged as `STOP: ...`.
 Two files, loaded in this order (if a parameter is repeated, the last one wins):
 
 1. `config/a_star_planner.yaml` — **general**, the same at every site: boat, inflation, A*, shortcut, rate.
-2. `config/sites/<site>.yaml` — **per site**: datum, map bounds, geofence, buoys.
+2. `usv_localization/config/sites/<site>.yaml` — **per site**: datum, map bounds, geofence, buoys.
    It has one section for `localization_node` and another for `a_star_planner_node`; each node reads its own.
 
 Rule of thumb: incoming data (pose, goal) says **what** to do and goes through topics;
@@ -153,7 +153,7 @@ ros2 topic pub --once /obj_list usv_interfaces/msg/ObjectList \
 
 The idea: fix **one origin** and describe the place **relative to that origin**.
 
-1. **Create the file.** Copy `config/sites/presa.yaml` as a template and run `colcon build`.
+1. **Create the file.** Copy `usv_localization/config/sites/presa.yaml` as a template and run `colcon build --packages-select usv_localization` (the site files are installed from that package).
 2. **Fix the datum.**
    - Boat **stationary** at a recognizable spot (dock), with a valid SBG fix.
    - Launch localization with `use_fixed_datum: false` and `origin_samples: 250` (~5 s).
@@ -184,7 +184,7 @@ behavior is the one you wanted and update the test.
 
 ### 2. In Gazebo, fixed buoys
 
-Each scenario has a file in `config/sites/tests/`. The goal and expected result are at the top of each file.
+Each scenario has a file in `usv_localization/config/sites/tests/`. The goal and expected result are at the top of each file.
 With the boat at the origin, the result must match the gtest one.
 
 ```bash

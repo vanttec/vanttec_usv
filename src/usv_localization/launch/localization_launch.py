@@ -12,7 +12,7 @@ def make_localization(context):
     site = LaunchConfiguration('site').perform(context)
     params = []
     if site:
-        params.append(os.path.join(get_package_share_directory('usv_control'),
+        params.append(os.path.join(get_package_share_directory('usv_localization'),
         'config', 'sites', site + '.yaml'))
     return [Node(
         package='usv_localization',
@@ -33,7 +33,7 @@ def generate_launch_description():
 
     site = DeclareLaunchArgument(
         'site', default_value='',
-        description='Sitio en usv_control/config/sites/ (sin .yaml). Vacío = datum automático')
+        description='Sitio en usv_localization/config/sites/ (sin .yaml). Vacío = datum automático')
 
     return LaunchDescription([
         site,

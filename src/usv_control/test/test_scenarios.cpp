@@ -1,7 +1,7 @@
 // Escenarios completos: el mismo pipeline que corre onTimer()
 //   build(boyas) → stampGeofence → plan → shortcut
 // con los parámetros por defecto de config/a_star_planner.yaml.
-// Cada escenario tiene su gemelo en config/sites/tests/ para correrlo en Gazebo.
+// Cada escenario tiene su gemelo en usv_localization/config/sites/tests/ para correrlo en Gazebo.
 // Si cambias parámetros y uno de estos falla, revisa si el cambio de comportamiento es el que querías.
 #include <gtest/gtest.h>
 #include <cmath>

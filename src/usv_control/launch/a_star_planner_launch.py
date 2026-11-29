@@ -8,10 +8,11 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     config_dir = os.path.join(get_package_share_directory('usv_control'), 'config')
+    sites_dir = os.path.join(get_package_share_directory('usv_localization'), 'config', 'sites')
 
     site = DeclareLaunchArgument(
         'site', default_value='sim',
-        description='Sitio: nombre de un archivo en config/sites/ (sin .yaml)')
+        description='Sitio: nombre de un archivo en usv_localization/config/sites/ (sin .yaml)')
 
     planner = Node(
         package='usv_control',
@@ -20,7 +21,7 @@ def generate_launch_description():
         output='screen',
         parameters=[
             os.path.join(config_dir, 'a_star_planner.yaml'),
-            PathJoinSubstitution([config_dir, 'sites', [LaunchConfiguration('site'), '.yaml']]),
+            PathJoinSubstitution([sites_dir, [LaunchConfiguration('site'), '.yaml']]),
         ],
     )
 
