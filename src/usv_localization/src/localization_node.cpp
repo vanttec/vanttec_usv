@@ -149,7 +149,11 @@ private:
                   samples_taken_, lat0, lon0);
             }
         }
-        return;
+        if (!origin_set) {
+          RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+          "Esperando datum (%d/%d muestras). Sin GNSS no se fija: x, y = 0", 
+          samples_taken_, origin_samples_);
+        }
     }
 
     if (!quat_received) {
@@ -167,7 +171,10 @@ private:
         msg->status.position_valid ? "VALID" : "INVALID");
     }
 
-    NedPosition pos = latLonToNED(msg->latitude,msg->longitude);
+    NedPosition pos{0.0, 0.0};
+    if (origin_set) {
+      pos = latLonToNED(msg->latitude, msg->longitude);
+    }
 
     usv_interfaces::msg::UsvLoc msg_out;
     msg_out.header.stamp = this->now();
@@ -175,7 +182,7 @@ private:
     msg_out.status = msg->status.solution_mode;
     msg_out.latitud = msg->latitude;
     msg_out.longitud = msg->longitude;
-    msg_out.position_valid = msg->status.position_valid;
+    msg_out.position_valid = msg->status.position_valid && origin_set;
     msg_out.x = pos.x;
     msg_out.y = pos.y;
 
