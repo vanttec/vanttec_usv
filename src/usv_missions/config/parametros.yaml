@@ -1,0 +1,6 @@
+mi_publisher:
+  ros__parameters:
+    intervalo: 5.0
+    usar_trayectoria: true
+    coordenadas_x: [0.0, 10.0, 5.0, 0.0]
+    coordenadas_y: [0.0, 0.0, 8.0, 0.0]

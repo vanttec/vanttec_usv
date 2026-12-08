@@ -34,6 +34,11 @@ install(TARGETS
   global_obstacle_register_node
   DESTINATION lib/${PROJECT_NAME})
 
+install(PROGRAMS
+  src/mi_publisher.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME mi_publisher)
+
 # Resources
 install(DIRECTORY
   launch
