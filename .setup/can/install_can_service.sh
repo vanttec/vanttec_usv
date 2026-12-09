@@ -10,8 +10,8 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SERVICE_FILE="$SCRIPT_DIR/../files/usv-can.service"
-DEST="/etc/systemd/system/usv-can.service"
+SERVICE_FILE="$SCRIPT_DIR/../files/can-usv.service"
+DEST="/etc/systemd/system/can-usv.service"
 
 if [ "$EUID" -ne 0 ]; then
     echo "Please run as root: sudo bash $0"
@@ -27,6 +27,6 @@ cp "$SERVICE_FILE" "$DEST"
 echo "Installed $DEST"
 
 systemctl daemon-reload
-systemctl enable usv-can.service
-echo "Service enabled. Start it now with: sudo systemctl start usv-can"
+systemctl enable can-usv.service
+echo "Service enabled. Start it now with: sudo systemctl start can-usv"
 echo "Or reboot to have it start automatically."

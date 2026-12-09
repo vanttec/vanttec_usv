@@ -31,6 +31,9 @@ ip link set "$CAN_IFACE" type can bitrate "$CAN_BITRATE"
 ip link set "$CAN_IFACE" up
 
 # ROS environment.
+# Note: HOME is not set for systemd system services by default; rcutils requires it
+# to resolve the ROS logging directory (~/.ros/log).
+export HOME="${HOME:-/root}"
 source "/opt/ros/$ROS_DISTRO/setup.bash"
 source "$WS_INSTALL/setup.bash"
 export ROS_DOMAIN_ID=46
