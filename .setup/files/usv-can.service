@@ -1,0 +1,14 @@
+# /etc/systemd/system/usv-can.service
+
+[Unit]
+Description=USV CAN interface + usv_can ROS 2 node
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/vanttec/vanttec_usv/.setup/can/can_service.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
