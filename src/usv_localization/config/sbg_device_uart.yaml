@@ -159,13 +159,12 @@
     # Note: Secondary lever arm should only be considered in case of dual antenna GNSS receiver. It can be left to 0 otherwise.
     gnss:
       # Gnss Model Id
-      # 101 Used on Ellipse-N to setup the internal GNSS in GPS+GLONASS
+      # 101 Internal GNSS for ELLIPSE-N and ELLIPSE-D (sbgECom SBG_ECOM_GNSS_MODEL_INTERNAL)
       # 102 Default mode for Ellipse-E connection to external GNSS
-      # 103 Used on Ellipse-N to setup the internal GNSS in GPS+BEIDOU
       # 104 Used on Ellipse-E to setup a connection to ublox in read only mode.
       # 106 Used on Ellipse-E to setup a connection to Novatel receiver in read only mode.
-      # 107 Used on Ellipse-D by default
-      gnss_model_id: 107
+      # 107 Reserved, do not use (was "Ellipse-D default" in old driver examples)
+      gnss_model_id: 101
     
       #GNSS primary antenna lever arm in IMU X axis (m)
       primaryLeverArmX: -0.27

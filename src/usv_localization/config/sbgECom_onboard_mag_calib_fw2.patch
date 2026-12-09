@@ -1,0 +1,17 @@
+diff --git a/examples/ellipseOnboardMagCalib/src/main.c b/examples/ellipseOnboardMagCalib/src/main.c
+index 1a812e6..ce30c14 100644
+--- a/examples/ellipseOnboardMagCalib/src/main.c
++++ b/examples/ellipseOnboardMagCalib/src/main.c
+@@ -325,9 +325,10 @@ static SbgErrorCode computeMagneticCalibration(SbgEComHandle *pHandle, SbgEComMa
+             if (apply)
+             {
+                 //
+-                // Send the new magnetic calibration data (for ELLIPSE firmware v3 and above)
++                // Send the new magnetic calibration data
++                // VANTTEC: our ELLIPSE-D runs firmware 2.7, so use the v2 command (SetCalibData2 is for firmware v3+)
+                 //
+-                errorCode = sbgEComCmdMagSetCalibData2(pHandle, magCalibResults.offset, magCalibResults.matrix, mode);
++                errorCode = sbgEComCmdMagSetCalibData(pHandle, magCalibResults.offset, magCalibResults.matrix);
+ 
+                 if (errorCode == SBG_NO_ERROR)
+                 {
