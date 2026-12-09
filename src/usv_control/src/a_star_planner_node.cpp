@@ -109,7 +109,7 @@ private:
   }
 
   void readPerceptionParams() {
-    objects_topic_ = declare_parameter<std::string>("objects_topic", "/obj_list");
+    objects_topic_ = declare_parameter<std::string>("objects_topic", "/obj_list_global");
     objects_in_world_ = declare_parameter<bool>("objects_in_world", true);
     buoy_radius_ = declare_parameter<double>("buoy_radius", 0.15);
     sensor_x_ = declare_parameter<double>("sensor_x", 0.0);

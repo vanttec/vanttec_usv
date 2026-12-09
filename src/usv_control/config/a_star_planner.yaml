@@ -22,7 +22,7 @@ a_star_planner_node:              # = Node("a_star_planner_node")
     decay: 2.0                    # [1/m] k del exp(-k·d)
 
     # --- Percepción (ObjectList del global_obstacle_register_node) ---
-    objects_topic: "/obj_list"
+    objects_topic: "/obj_list_global"  # /obj_list_global = NED; /obj_list = relativo al bote
     objects_in_world: true        # true si objects_topic viene en NED (mismo origen que usv/loc)
     buoy_radius: 0.15             # [m] radio para tipos que no estén en obstacle_types
     obstacle_types: ["round", "marker", "boat", "picture"]  # Object.type que publica el register
