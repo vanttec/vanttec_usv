@@ -58,6 +58,10 @@ if(BUILD_TESTING)
 
   add_executable(test_color_vote test/test_color_vote.cpp)
   add_test(NAME test_color_vote COMMAND test_color_vote)
+
+  add_executable(test_static_landmark test/test_static_landmark.cpp)
+  target_include_directories(test_static_landmark PRIVATE ${EIGEN3_INCLUDE_DIR})
+  add_test(NAME test_static_landmark COMMAND test_static_landmark)
 endif()
 
 ament_package()
