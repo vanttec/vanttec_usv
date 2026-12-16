@@ -22,9 +22,7 @@ a_star_planner_node:
 
     # Boyas de prueba: [x, y, radio, x, y, radio, ...]
     # Una "puerta" a 10 m al norte con 2 m de hueco, más una boya suelta para esquivar.
-    buoys: [10.0, -1.0, 0.15,
-            10.0,  1.0, 0.15,
-            20.0,  0.0, 0.3]
+    buoys: []
 
     # geofence: [x1, y1, x2, y2, ...] vértices en orden. Comentada = sin geocerca.
     # geofence: [-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0]
