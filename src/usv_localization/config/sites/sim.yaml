@@ -21,8 +21,8 @@ a_star_planner_node:
     y_max: 50.0
 
     # Boyas de prueba: [x, y, radio, x, y, radio, ...]
-    # Una "puerta" a 10 m al norte con 2 m de hueco, más una boya suelta para esquivar.
-    buoys: []
+    # Sin boyas fijas: los obstáculos vienen de percepción.
+    #buoys: []
 
     # geofence: [x1, y1, x2, y2, ...] vértices en orden. Comentada = sin geocerca.
     # geofence: [-40.0, -40.0, 40.0, -40.0, 40.0, 40.0, -40.0, 40.0]
