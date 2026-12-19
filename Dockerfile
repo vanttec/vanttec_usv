@@ -20,6 +20,7 @@ RUN apt-get update -qq && \
     sudo \
     bash-completion \
     nano \
+    tmux \
     && rm -rf /var/lib/apt/lists/*
 
 # Install ROS dependencies

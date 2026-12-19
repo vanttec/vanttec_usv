@@ -17,14 +17,17 @@ services:
 
     environment:
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-46}
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
 
     volumes:
       - ./:/ws
       - /dev:/dev
-      
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
     device_cgroup_rules:
       - 'c 188:* rwm'
       - 'c 166:* rwm'
+      - 'c 226:* rwm'
 
     stdin_open: true
     tty: true
