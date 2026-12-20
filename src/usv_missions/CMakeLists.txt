@@ -35,9 +35,9 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME})
 
 install(PROGRAMS
-  src/mi_publisher.py
+  src/waypoint_publisher.py
   DESTINATION lib/${PROJECT_NAME}
-  RENAME mi_publisher)
+  RENAME waypoint_publisher)
 
 # Resources
 install(DIRECTORY
