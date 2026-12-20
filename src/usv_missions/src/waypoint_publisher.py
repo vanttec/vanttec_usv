@@ -3,10 +3,10 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped
 
-class MiPublisher(Node):
+class WaypointPublisher(Node):
 
     def __init__(self):
-        super().__init__('mi_publisher')
+        super().__init__('waypoint_publisher')
         self.declare_parameter('usar_trayectoria', False)
         self.declare_parameter('intervalo', 1.0)
 
@@ -80,7 +80,7 @@ class MiPublisher(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    nodo = MiPublisher()
+    nodo = WaypointPublisher()
 
     rclpy.spin(nodo)
 
