@@ -5,12 +5,12 @@ import os
 
 def generate_launch_description():
     ruta_paquete = get_package_share_directory('usv_missions')
-    ruta_yaml = os.path.join(ruta_paquete, 'config', 'parametros.yaml')
+    ruta_yaml = os.path.join(ruta_paquete, 'config', 'waypoint_publisher.yaml')
 
     nodo = Node(
         package='usv_missions',
-        executable='mi_publisher',
-        name='mi_publisher',
+        executable='waypoint_publisher',
+        name='waypoint_publisher',
         parameters=[ruta_yaml],
         output='screen'
     )

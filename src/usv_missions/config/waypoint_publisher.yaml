@@ -1,4 +1,4 @@
-mi_publisher:
+waypoint_publisher:
   ros__parameters:
     intervalo: 5.0
     usar_trayectoria: true
