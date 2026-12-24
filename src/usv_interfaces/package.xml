@@ -3,9 +3,9 @@
 <package format="3">
   <name>usv_interfaces</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="a01552369@tec.mx">max</maintainer>
-  <license>TODO: License declaration</license>
+  <description>Custom messages and RViz tools shared by the USV packages</description>
+  <maintainer email="a01798219@tec.mx">Carlos Reyes</maintainer>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
@@ -21,7 +21,7 @@
   <depend>geometry_msgs</depend>
   <depend>tf2</depend>
   <depend>tf2_ros</depend>
-  <depend>tf2_geometry_msgs</depend>
+ 
 
   <buildtool_depend>rosidl_default_generators</buildtool_depend>
   <exec_depend>rosidl_default_runtime</exec_depend>
