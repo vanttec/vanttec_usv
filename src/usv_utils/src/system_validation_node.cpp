@@ -9,6 +9,7 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/u_int16.hpp"
+#include "std_msgs/msg/int8.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
 #include "sensor_msgs/msg/image.hpp"
 #include "usv_interfaces/msg/object_list.hpp"
@@ -71,6 +72,24 @@ class SystemStatusNode : public rclcpp::Node {
                     out.obj_list = msg.obj_list;
                 });
 
+            mission_id_sub_ = this->create_subscription<std_msgs::msg::Int8>(
+                "/usv/mission/id", 10,
+                [this](const std_msgs::msg::Int8 &msg){
+                    out.mission_id = msg.data;
+                });
+
+            mission_state_sub_ = this->create_subscription<std_msgs::msg::Int8>(
+                "/usv/mission/state", 10,
+                [this](const std_msgs::msg::Int8 &msg){
+                    out.mission_state = msg.data;
+                });
+
+            mission_status_sub_ = this->create_subscription<std_msgs::msg::Int8>(
+                "/usv/mission/status", 10,
+                [this](const std_msgs::msg::Int8 &msg){
+                    out.mission_status = msg.data;
+                });
+
             last_recev = this->now();
             last_lidar_recev = this->now();
             last_camera_recev = this->now();
@@ -90,6 +109,9 @@ class SystemStatusNode : public rclcpp::Node {
         rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr lidar_sub_;
         rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr camera_sub_;
         rclcpp::Subscription<usv_interfaces::msg::ObjectList>::SharedPtr obj_list_sub_;
+        rclcpp::Subscription<std_msgs::msg::Int8>::SharedPtr mission_id_sub_;
+        rclcpp::Subscription<std_msgs::msg::Int8>::SharedPtr mission_state_sub_;
+        rclcpp::Subscription<std_msgs::msg::Int8>::SharedPtr mission_status_sub_;
 
         usv_interfaces::msg::SystemStatus out;
 
