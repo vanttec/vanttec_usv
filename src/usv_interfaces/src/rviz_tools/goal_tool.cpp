@@ -11,12 +11,20 @@ namespace rviz_tools
 GoalTool::GoalTool()
 {
   shortcut_key_ = 'g';
+}
+
+void GoalTool::onInitialize()
+{
+  PoseTool::onInitialize();
   setName("Simple Goal");
+  arrow_->setColor(0.33, 0.0, 1.0, 1.0); // RGBA
+
+  auto node = context_->getRosNodeAbstraction().lock()->get_raw_node();
+  publisher_ = node->create_publisher<geometry_msgs::msg::PoseStamped>("/goal_pose", 1);
 }
 
 void GoalTool::onPoseSet(double x, double y, double theta)
 {
-  arrow_->setColor(0.33, 0.0, 1.0, 1.0); // RGBA
   std::string fixed_frame = context_->getFixedFrame().toStdString();
   geometry_msgs::msg::PoseStamped pose;
   pose.header.frame_id = fixed_frame;
@@ -32,9 +40,7 @@ void GoalTool::onPoseSet(double x, double y, double theta)
   pose.pose.orientation.z = quat.z();
   pose.pose.orientation.w = quat.w();
   
-  auto pub = context_->getRosNodeAbstraction().lock()->get_raw_node()->
-    template create_publisher<geometry_msgs::msg::PoseStamped>("/goal_pose", 1);
-  pub->publish(pose);
+  publisher_->publish(pose);
 }
 
 }  // namespace rviz_tools
