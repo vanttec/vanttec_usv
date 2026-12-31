@@ -5,6 +5,7 @@
 #include <chrono>
 #include <cmath>
 #include <algorithm>
+#include <stdexcept>
 #include "control/ClassicPID.h"
 
 class ClassicPIDNode : public rclcpp::Node{
@@ -48,6 +49,16 @@ class ClassicPIDNode : public rclcpp::Node{
             thruster_max = this->declare_parameter<double>("thruster_max", 36.0);
             state_timeout = this->declare_parameter<double>("state_timeout", 0.5);
 
+            setpoint_timeout = this->declare_parameter<double>("setpoint_timeout", 1.0);
+
+            if (!(psi_out_max > 0.0) || !(u_out_min < u_out_max) || !(thruster_min < thruster_max)) {
+                throw std::invalid_argument(
+                    "límites inválidos: psi_out_max > 0, u_out_min < u_out_max y thruster_min < thruster_max");
+            }
+            if (!(state_timeout > 0.0) || !(setpoint_timeout > 0.0)) {
+                throw std::invalid_argument("state_timeout y setpoint_timeout deben ser > 0");
+            }
+
             heading_pid = ClassicPID(kp_psi, ki_psi, kd_psi, -psi_out_max, psi_out_max);
             velocity_pid = ClassicPID(kp_u, ki_u, kd_u, u_out_min, u_out_max);
 
@@ -79,12 +90,15 @@ class ClassicPIDNode : public rclcpp::Node{
 
         // Flags
         bool heading_sp_received = false;
+        bool velocity_sp_received = false;
         bool pose_received = false;
         bool vel_received = false;
 
         //Time
         rclcpp::Time last_pose_time;
         rclcpp::Time last_vel_time;
+        rclcpp::Time last_sp_heading_time;
+        rclcpp::Time last_sp_velocity_time;
         rclcpp::Time last_loop_time;
 
         //Timer
@@ -97,26 +111,39 @@ class ClassicPIDNode : public rclcpp::Node{
         double thruster_min = 0.0;
         double thruster_max = 0.0;
         double state_timeout = 0.0;
+        double setpoint_timeout = 0.0;
+
+        // NaN goes through std::clamp and would reach the thrusters: ignore the message.
+        // If they keep coming, the timeouts set the thrusters to 0.
+        bool is_valid(double value, const char * topic){
+            if (std::isfinite(value)) return true;
+            RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+            "%s is not a finite number, message ignored", topic);
+            return false;
+        }
 
         void sp_heading_callback(const std_msgs::msg::Float64::SharedPtr msg){
+            if (!is_valid(msg->data, "setpoint/heading")) return;
             psi_d = msg->data;
+            last_sp_heading_time = this->now();
             heading_sp_received = true;
         }
 
         void sp_velocity_callback(const std_msgs::msg::Float64::SharedPtr msg){
+            if (!is_valid(msg->data, "setpoint/velocity")) return;
             u_d = msg->data;
+            last_sp_velocity_time = this->now();
+            velocity_sp_received = true;
         }
 
         void pose_callback(const geometry_msgs::msg::Pose2D::SharedPtr msg){
+            if (!is_valid(msg->theta, "usv/state/pose")) return;
             psi = msg->theta;
             last_pose_time = this->now();
             pose_received = true;
-
-            if (!heading_sp_received){
-                psi_d = psi;
-            }
         }
         void vel_callback(const geometry_msgs::msg::Vector3::SharedPtr msg){
+            if (!is_valid(msg->x, "usv/state/velocity") || !is_valid(msg->z, "usv/state/velocity")) return;
             u = msg->x;
             r = msg->z;
             last_vel_time = this->now();
@@ -140,6 +167,9 @@ class ClassicPIDNode : public rclcpp::Node{
 
             if(!pose_received || !vel_received){
                 publish_thrust(0.0,0.0);
+                RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                "Thrusters at 0, waiting for state: pose %s | velocity %s",
+                pose_received ? "ok" : "missing", vel_received ? "ok" : "missing");
                 heading_pid.reset();
                 velocity_pid.reset();
                 return;
@@ -154,6 +184,17 @@ class ClassicPIDNode : public rclcpp::Node{
                 heading_pid.reset();
                 velocity_pid.reset();
                 return; 
+            }
+
+            if(!heading_sp_received || !velocity_sp_received ||
+               (now - last_sp_heading_time).seconds() > setpoint_timeout ||
+               (now - last_sp_velocity_time).seconds() > setpoint_timeout){
+                publish_thrust(0.0,0.0);
+                RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                "Thrusters at 0: no recent setpoints");
+                heading_pid.reset();
+                velocity_pid.reset();
+                return;
             }
 
             double e_psi = std::atan2(std::sin(psi_d - psi),std::cos(psi_d - psi));

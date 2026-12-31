@@ -21,3 +21,4 @@ classic_pid_node:
     thruster_max: 36.0
 
     state_timeout: 0.5    # [s] thrusters at 0 without pose or velocity
+    setpoint_timeout: 1.0 # [s] thrusters at 0 without setpoints
