@@ -34,6 +34,13 @@ public:
     post_processor_(readCostThreshold()),
     tracker_(makeTracker())
   {
+    if (!(loc_timeout_ > 0.0)) {
+      throw std::invalid_argument("loc_timeout debe ser > 0, llegó " + std::to_string(loc_timeout_));
+    }
+    if (!(goal_reached_threshold_ > 0.0)) {
+      throw std::invalid_argument("goal_reached_threshold debe ser > 0, llegó " +
+        std::to_string(goal_reached_threshold_));
+    }
     readPerceptionParams();
 
     loc_sub_ = create_subscription<usv_interfaces::msg::UsvLoc>(
@@ -65,6 +72,12 @@ private:
     const double y_min = declare_parameter<double>("y_min", -50.0);
     const double y_max = declare_parameter<double>("y_max", 50.0);
     const double res   = declare_parameter<double>("resolution", 0.2);
+    if (!(res > 0.0)) {
+      throw std::invalid_argument("resolution debe ser > 0, llegó " + std::to_string(res));
+    }
+    if (!(x_min < x_max) || !(y_min < y_max)) {
+      throw std::invalid_argument("los límites del mapa deben cumplir x_min < x_max y y_min < y_max");
+    }
     const int size_x = static_cast<int>(std::ceil((x_max - x_min) / res));
     const int size_y = static_cast<int>(std::ceil((y_max - y_min) / res));
     return GridMap(x_min, y_min, res, size_x, size_y);
@@ -88,6 +101,10 @@ private:
 
     if (width <= 0.0 || length <= 0.0 || margin < 0.0) {
       throw std::invalid_argument("medidas del barco deben ser > 0 y margen >= 0");
+    }
+
+    if (!(decay >= 0.0)) {
+      throw std::invalid_argument("decay debe ser >= 0, llegó " + std::to_string(decay));
     }
 
     const double r_inscribed = width / 2.0;

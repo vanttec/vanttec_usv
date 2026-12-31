@@ -11,7 +11,7 @@ def generate_launch_description():
     sites_dir = os.path.join(get_package_share_directory('usv_localization'), 'config', 'sites')
 
     site = DeclareLaunchArgument(
-        'site', default_value='sim',
+        'site', default_value='default',
         description='Sitio: nombre de un archivo en usv_localization/config/sites/ (sin .yaml)')
 
     planner = Node(

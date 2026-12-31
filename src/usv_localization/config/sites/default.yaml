@@ -1,0 +1,11 @@
+# Sitio: default. Se usa cuando no se da site:= en a_star_planner_launch.py.
+# Sin geocerca ni boyas fijas: solo esquiva lo que ve percepción.
+
+a_star_planner_node:
+  ros__parameters:
+    require_valid_position: false  # planea aunque la posición no sea válida
+    # Límites del grid en NED local [m] (x = Norte, y = Este)
+    x_min: -50.0
+    x_max: 50.0
+    y_min: -50.0
+    y_max: 50.0
