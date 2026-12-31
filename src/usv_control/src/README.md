@@ -130,7 +130,7 @@ if there are no buoys or no geofence, comment the line out.
 ```bash
 colcon build --packages-select usv_control usv_localization --symlink-install
 ros2 launch usv_localization localization_launch.py site:=<site>
-ros2 launch usv_control a_star_planner_launch.py site:=<site>     # default: sim
+ros2 launch usv_control a_star_planner_launch.py site:=<site>     # default: default.yaml
 ```
 
 - Editing an existing YAML: **restart the node** (parameters are only read at startup). With `--symlink-install` there's no need to rebuild.
