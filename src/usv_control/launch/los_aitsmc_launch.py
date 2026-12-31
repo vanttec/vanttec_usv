@@ -22,7 +22,7 @@ def generate_launch_description():
     aitsmc = Node(
         package='usv_control',
         executable='aitsmc_new_node',
-        # Without output='screen': AITSMC_NEW prints SIDESLIP 100 times per second.
+        output='screen',
         parameters=[os.path.join(config_dir, 'aitsmc_new.yaml')],
     )
 

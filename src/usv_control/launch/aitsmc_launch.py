@@ -17,6 +17,7 @@ def generate_launch_description():
     aitsmc = Node(
         package='usv_control',
         executable='aitsmc_new_node',
+        output='screen',
         remappings=[
             ('setpoint/velocity', '/guidance/desired_velocity'),
             ('setpoint/heading', '/guidance/desired_heading'),
