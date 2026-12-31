@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Localization of the USV from the SBG ELLIPSE-2D: state, heading and SBG driver configuration.</description>
   <maintainer email="a01798219@tec.mx">Carlos Reyes</maintainer>
-  <license>TODO</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
