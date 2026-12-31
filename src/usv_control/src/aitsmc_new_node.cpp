@@ -1,4 +1,5 @@
 #include <cmath>
+#include <cstdint>
 
 #include "control/AITSMC_NEW.h"
 #include "geometry_msgs/msg/pose2_d.hpp"
@@ -124,7 +125,7 @@ private:
   rclcpp::TimerBase::SharedPtr updateTimer;
 
   rclcpp::Subscription<std_msgs::msg::UInt16>::SharedPtr mode_sub_;
-  uint16_t lastMode;
+  uint16_t lastMode{UINT16_MAX};  // no mode received yet
 
   AITSMCNEWParams initialize_params(bool declare_parameters = true) {
     if (declare_parameters) {
