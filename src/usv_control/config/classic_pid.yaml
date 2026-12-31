@@ -1,0 +1,23 @@
+# Gains of classic_pid_node. Same values as the defaults in the code: NOT tuned yet.
+classic_pid_node:
+  ros__parameters:
+    rate: 50.0            # [Hz]
+
+    # Heading
+    kp_psi: 4.0
+    ki_psi: 0.0
+    kd_psi: 0.0
+    psi_out_max: 16.0     # limit of the turning command (+/-)
+
+    # Surge velocity
+    kp_u: 12.0
+    ki_u: 0.0
+    kd_u: 0.0
+    u_out_min: 0.0        # 0 = never reverses to brake
+    u_out_max: 20.0
+
+    # Thrusters
+    thruster_min: -30.0
+    thruster_max: 36.0
+
+    state_timeout: 0.5    # [s] thrusters at 0 without pose or velocity
