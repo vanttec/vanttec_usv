@@ -100,6 +100,12 @@ public:
 
     updateTimer =
         this->create_wall_timer(10ms, std::bind(&AitsmcNewNode::update, this));
+    
+    RCLCPP_INFO(this->get_logger(),
+            "AITSMC started | u: epsilon %.2f, k_alpha %.2f, k_beta %.2f | "
+            "psi: epsilon %.2f, k_alpha %.2f, k_beta %.2f",
+            params.epsilon_u, params.k_alpha_u, params.k_beta_u,
+            params.epsilon_psi, params.k_alpha_psi, params.k_beta_psi);
   }
 
 private:
