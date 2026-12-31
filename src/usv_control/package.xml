@@ -3,36 +3,36 @@
 <package format="3">
   <name>usv_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="maxprpxam@icloud.com">root</maintainer>
-  <license>TODO: License declaration</license>
+  <description>Path planning, guidance and control of the USV.</description>
+  <maintainer email="a01798219@tec.mx">Carlos Reyes</maintainer>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
-  <test_depend>ament_cmake_gtest</test_depend>
+  <depend>ament_index_cpp</depend>
+  <depend>eigen</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>usv_interfaces</depend>
+  <depend>visualization_msgs</depend>
 
+  <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-  <exec_depend>visualization_msgs</exec_depend>
-  <exec_depend>tf2_geometry_msgs</exec_depend>
-  <exec_depend>rclcpp</exec_depend>
-  <exec_depend>std_msgs</exec_depend>
-  <exec_depend>std_srvs</exec_depend>
-  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>rclpy</exec_depend>
   <exec_depend>ros2launch</exec_depend>
   <exec_depend>usv_localization</exec_depend>
-  
-  <depend>tf2_ros</depend>
-  <depend>tf2</depend>
-  <depend>pluginlib</depend>
-  <depend>eigen3_cmake_module</depend>
-  <depend>eigen</depend>
-  <depend>nav_msgs</depend>
-  <exec_depend>rclpy</exec_depend>
-  
-  <depend>usv_interfaces</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
