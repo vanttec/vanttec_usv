@@ -1,5 +1,4 @@
 # Gains of aitsmc_new_node. Same values as the defaults in the code.
-# aitsmc_launch.py uses others: epsilon 0.3/0.5, k_alpha 1.0/1.0, k_beta 0.5/0.75 (u/psi).
 # k_u, k_psi, tc_u, tc_psi and adaptive are left out: they have no effect in the code.
 AITSMC_Node:
   ros__parameters:
