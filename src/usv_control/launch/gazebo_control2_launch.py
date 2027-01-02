@@ -87,6 +87,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        LogInfo(msg='[WARNING] mpc_node is not built on develop, so this launch fails. '
+                    'It needs acados and the feature/acados branch '
+                    '(see mpc_acados in the documentation).'),
         # gz,
         # ks,
         # odom,
