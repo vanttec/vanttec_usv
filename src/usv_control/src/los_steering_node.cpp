@@ -17,7 +17,7 @@ public:
     {
         this->declare_parameter<double>("lookahead_distance", 2.0);
         this->declare_parameter<double>("cruise_velocity", 0.6);
-        this->declare_parameter<double>("k_cte",1.0);
+        this->declare_parameter<double>("k_cte", 0.0);  // keep at 0: cross_track_error has no sign
 
         
 
