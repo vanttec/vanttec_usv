@@ -1,3 +1,4 @@
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 
@@ -17,9 +18,20 @@ public:
     auto params = initialize_params();
     controller = AITSMC_NEW(params);
 
+    // AITSMC_NEW takes its reference error from its first two updates.
+    // Run them with zero error, before any real data arrives.
+    controller.update(vanttec::ControllerState{}, AITSMCNEWSetpoint{});
+    controller.update(vanttec::ControllerState{}, AITSMCNEWSetpoint{});
+
+    state_timeout = this->declare_parameter<double>("state_timeout", 0.5);
+    setpoint_timeout = this->declare_parameter<double>("setpoint_timeout", 1.0);
+
     velocity_setpoint_sub_ = this->create_subscription<std_msgs::msg::Float64>(
         "setpoint/velocity", 10,
-        [this](const std_msgs::msg::Float64 &msg) { u_d = msg.data; });
+        [this](const std_msgs::msg::Float64 &msg) {
+          u_d = msg.data;
+          last_u_d_time = Clock::now();
+        });
 
     angular_velocity_setpoint_sub_ =
         this->create_subscription<std_msgs::msg::Float64>(
@@ -35,18 +47,21 @@ public:
         [this](const std_msgs::msg::Float64 &msg) { 
           psi_d = msg.data;
           virgin_heading = false;
+          last_psi_d_time = Clock::now();
         });
 
     velocity_sub_ = this->create_subscription<geometry_msgs::msg::Vector3>(
         "usv/state/velocity", 10,
         [this](const geometry_msgs::msg::Vector3 &msg) {
           this->velocity = msg;
+          last_vel_time = Clock::now();
         });
 
     pose_sub_ = this->create_subscription<geometry_msgs::msg::Pose2D>(
         "usv/state/pose", 10,
         [this](const geometry_msgs::msg::Pose2D &msg) {
           this->pose = msg;
+          last_pose_time = Clock::now();
           if(virgin_heading){
             psi_d = msg.theta;
           }
@@ -133,6 +148,16 @@ private:
   rclcpp::Subscription<std_msgs::msg::UInt16>::SharedPtr mode_sub_;
   uint16_t lastMode{UINT16_MAX};  // no mode received yet
 
+  // steady_clock never jumps, even if the system time is corrected
+  using Clock = std::chrono::steady_clock;
+  Clock::time_point last_u_d_time, last_psi_d_time, last_vel_time,
+      last_pose_time;
+  double state_timeout{0.5}, setpoint_timeout{1.0};
+
+  static bool is_stale(Clock::time_point last, double timeout) {
+    return std::chrono::duration<double>(Clock::now() - last).count() > timeout;
+  }
+
   AITSMCNEWParams initialize_params(bool declare_parameters = true) {
     if (declare_parameters) {
       auto defaultParams = AITSMC_NEW::defaultParams();
@@ -176,6 +201,20 @@ private:
   }
 
   void update() {
+    const bool state_stale = is_stale(last_pose_time, state_timeout) ||
+                             is_stale(last_vel_time, state_timeout);
+    const bool setpoint_stale = is_stale(last_u_d_time, setpoint_timeout) ||
+                                is_stale(last_psi_d_time, setpoint_timeout);
+    if (state_stale || setpoint_stale) {
+      std_msgs::msg::Float64 zero;
+      right_thruster_pub_->publish(zero);
+      left_thruster_pub_->publish(zero);
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                           "Thrusters at 0: %s timeout",
+                           state_stale ? "state" : "setpoint");
+      return;  // the integrals stay frozen
+    }
+
     rdot_d = (1.5 * r_d - 2 * r_d_last + 0.5 * r_d_last_last) / 0.01;
 
     vanttec::ControllerState state;
