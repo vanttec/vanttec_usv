@@ -6,7 +6,7 @@
 #   ros2 launch usv_control a_star_planner_launch.py site:=tests/s12_timeout
 #   ros2 topic pub --once usv/planning/goal geometry_msgs/msg/PoseStamped "{pose: {position: {x: 20.0, y: 0.0}}}"
 #   ros2 topic echo usv/planning/path
-# Esperado (bote arrancando en el origen): Ver README: publica una boya, el path la rodea, y a los ~5 s vuelve a ser recto.
+# Esperado: publica una boya, espera más de 5 s y manda el goal: el path sale recto (ver usv_control/src/README.md, prueba d).
 
 localization_node:
   ros__parameters:

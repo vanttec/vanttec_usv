@@ -6,7 +6,7 @@
 #   ros2 launch usv_control a_star_planner_launch.py site:=tests/s08_goal_en_boya
 #   ros2 topic pub --once usv/planning/goal geometry_msgs/msg/PoseStamped "{pose: {position: {x: 10.0, y: 0.0}}}"
 #   ros2 topic echo usv/planning/path
-# Esperado (bote arrancando en el origen): STOP: no se encontró camino (goal letal).
+# Esperado (bote arrancando en el origen): el goal se descarta con un aviso ("en zona prohibida") y sigue STOP: sin goal.
 
 localization_node:
   ros__parameters:

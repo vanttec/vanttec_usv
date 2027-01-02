@@ -20,7 +20,7 @@ def generate_launch_description():
     sbg_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([
             PathJoinSubstitution([
-                FindPackageShare('usv_control'),
+                FindPackageShare('usv_localization'),
                 'launch',
                 'sbg_launch.py'
             ])
